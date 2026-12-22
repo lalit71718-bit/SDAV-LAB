@@ -11,3 +11,4 @@
 | 5 | Correlation Analysis and Regression | [Notebook](https://github.com/lalit71718-bit/SDAV-LAB/blob/main/Lab_Pgm_5.ipynb) |
 | 6 | Sampling Distributions, Z-Test and Confidence Intervals | [Notebook](https://github.com/lalit71718-bit/SDAV-LAB/blob/main/Lab_Pgm_6.ipynb) |
 | 7 | Student t-Test and Chi-Square Test | [Notebook](https://github.com/lalit71718-bit/SDAV-LAB/blob/main/Lab_Pgm_7.ipynb) |
+| 8 | Time Series Analysis: Decomposition, Smoothing and ARIMA | [Notebook](https://github.com/lalit71718-bit/SDAV-LAB/blob/main/Lab_Pgm_8.ipynb) |
