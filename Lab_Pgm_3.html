@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Probability Distributions: Industry Applications</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f5f7; --surface: #ffffff; --line: #d9dce1; --grid: #e9ebee;
+  --text: #191919; --muted: #5c5f66; --accent: #1757ac; --error: #b3261e;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101113; --surface: #191919; --line: #37393d; --grid: #2a2b2e;
+    --text: #efefef; --muted: #a9abb0; --accent: #84b9f3; --error: #ff8a80;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header .wrap { padding-top: 16px; }
+.title { font-size: 1.1rem; font-weight: 650; margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+nav a { color: var(--muted); text-decoration: none; padding: 8px 0; border-bottom: 3px solid transparent; }
+nav a[aria-current] { color: var(--text); border-color: var(--s1); font-weight: 600; }
+main { padding-top: 24px; padding-bottom: 48px; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; }
+p { margin: 0 0 10px; max-width: 72ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.modules a { color: inherit; text-decoration: none; }
+.modules a:hover { border-color: var(--s1); }
+.modules span { color: var(--accent); font-weight: 600; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+label { display: block; font-size: .9rem; color: var(--muted); }
+input, select, button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid #8b8f97; border-radius: 6px; padding: 8px 10px; width: 100%; margin-top: 4px; }
+button { cursor: pointer; width: auto; margin-top: 14px; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--s1); outline-offset: 2px; }
+.error { color: var(--error); font-weight: 600; margin: 12px 0 0; }
+.error:empty { display: none; }
+.formula { font-family: Cambria, Georgia, serif; font-size: 1.1rem; margin: 6px 0; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; }
+td { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { fill: var(--muted); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; color: var(--muted); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend i.line { height: 3px; width: 18px; vertical-align: 4px; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: .85rem; box-shadow: 0 2px 8px #0003; white-space: nowrap; }
+.tip b { display: block; }
+.note { color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="title">Continuous Probability Distributions: Industry Applications</p>
+  <nav aria-label="Modules">
+    <a href="#home">Home</a><a href="#normal">Normal</a><a href="#exponential">Exponential</a><a href="#clt">Central Limit Theorem</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="page-home">
+  <h1>Learn continuous distributions through industry problems</h1>
+  <p>Each module starts with a real type of industry problem. Change the inputs, and the answers and graph update immediately.</p>
+  <div class="modules">
+    <a class="card" href="#normal"><h2>Normal Distribution</h2><p>Manufacturing quality control: how many shafts will be outside the allowed size?</p><span>Open module</span></a>
+    <a class="card" href="#exponential"><h2>Exponential Distribution</h2><p>Cloud request inter-arrival time: how long until the next request arrives?</p><span>Open module</span></a>
+    <a class="card" href="#clt"><h2>Central Limit Theorem</h2><p>Warehouse processing time: why do averages follow a bell curve?</p><span>Open module</span></a>
+  </div>
+  <div class="card"><h2>One idea to remember</h2>
+    <p>For a continuous variable, probability is the <strong>area under the curve</strong>, not the height of the curve. The height is called the probability density.</p></div>
+  <p class="note" style="margin-top:16px">All values in this application are illustrative examples for learning.</p>
+</section>
+
+<section id="page-normal" hidden>
+  <h1>Normal Distribution: Manufacturing Quality Control</h1>
+  <div class="card"><h2>Industry problem</h2>
+    <p>A factory makes metal shafts with a target diameter of 10 mm. Every shaft is slightly different. A shaft is accepted only if its diameter is between the lower and upper specification limits. What percentage will be defective?</p></div>
+  <div class="card"><h2>Input parameters</h2>
+    <div class="inputs">
+      <label>Mean diameter μ (mm)<input id="n-mu" type="number" step="0.01" value="10"></label>
+      <label>Standard deviation σ (mm)<input id="n-sd" type="number" step="0.01" value="0.05"></label>
+      <label>Lower specification limit (mm)<input id="n-lo" type="number" step="0.01" value="9.90"></label>
+      <label>Upper specification limit (mm)<input id="n-hi" type="number" step="0.01" value="10.10"></label>
+      <label>Selected diameter x (mm)<input id="n-x" type="number" step="0.01" value="10"></label>
+    </div><p class="error" id="n-err" role="alert"></p></div>
+  <div class="card"><h2>Formulas</h2>
+    <p class="formula">Density: f(x) = 1 / (σ√(2π)) · e<sup>−(x − μ)² / (2σ²)</sup></p>
+    <p class="formula">Within limits: P(L ≤ X ≤ U) = Φ((U − μ)/σ) − Φ((L − μ)/σ)</p>
+    <p class="formula">Defective: P(X &lt; L) + P(X &gt; U)</p>
+    <p class="note">Φ is the Normal CDF: the area under the standard bell curve to the left of a value.</p></div>
+  <div class="card"><h2>Results</h2><table id="n-out"></table></div>
+  <div class="card"><h2>Distribution of shaft diameter</h2><div class="legend" id="n-leg"></div><div class="chart" id="n-chart"></div></div>
+  <div class="card"><h2>What this means</h2><p id="n-text" aria-live="polite"></p></div>
+</section>
+
+<section id="page-exponential" hidden>
+  <h1>Exponential Distribution: Cloud Request Inter-arrival Time</h1>
+  <div class="card"><h2>Industry problem</h2>
+    <p>A cloud service receives requests at random moments, 12 per minute on average. How long is the gap between one request and the next?</p>
+    <p class="note"><strong>Assumption:</strong> requests follow a Poisson arrival process with a constant rate. Inter-arrival time is the gap between two requests arriving. It is not the server response time, which is how long the server takes to answer a request.</p></div>
+  <div class="card"><h2>Input parameters</h2>
+    <div class="inputs">
+      <label>Arrival rate λ (requests per minute)<input id="e-rate" type="number" step="1" value="12"></label>
+      <label>Time threshold t (seconds)<input id="e-t" type="number" step="1" value="5"></label>
+      <label>Already waited t₁ (seconds)<input id="e-t1" type="number" step="1" value="5"></label>
+      <label>Total wait t₂ (seconds)<input id="e-t2" type="number" step="1" value="10"></label>
+      <label>Shade on the graph<select id="e-side"><option value="le">P(T ≤ t)</option><option value="gt">P(T &gt; t)</option></select></label>
+    </div><p class="error" id="e-err" role="alert"></p></div>
+  <div class="card"><h2>Formulas</h2>
+    <p class="formula">λ per second = λ per minute / 60</p>
+    <p class="formula">Density: f(t) = λe<sup>−λt</sup> &nbsp; Mean = 1/λ &nbsp; Variance = 1/λ²</p>
+    <p class="formula">P(T ≤ t) = 1 − e<sup>−λt</sup> &nbsp; P(T &gt; t) = e<sup>−λt</sup></p>
+    <p class="formula">P(T &gt; t₂ | T &gt; t₁) = e<sup>−λ(t₂ − t₁)</sup>, where t₂ ≥ t₁</p></div>
+  <div class="card"><h2>Results</h2><table id="e-out"></table></div>
+  <div class="card"><h2>Distribution of time between requests</h2><div class="legend" id="e-leg"></div><div class="chart" id="e-chart"></div></div>
+  <div class="card"><h2>What this means</h2><p id="e-text" aria-live="polite"></p>
+    <h2>The memoryless property</h2><p id="e-mem"></p></div>
+</section>
+
+<section id="page-clt" hidden>
+  <h1>Central Limit Theorem: Warehouse Processing Time</h1>
+  <div class="card"><h2>Industry problem</h2>
+    <p>In a warehouse, most orders are processed quickly but a few take very long, so single order times do not follow a bell curve. A manager looks at the average time of a batch of orders instead. How do these averages behave?</p></div>
+  <div class="card"><h2>Input parameters</h2>
+    <div class="inputs">
+      <label>Shape of single order times<select id="c-pop"><option value="exp">Skewed (exponential)</option><option value="uni">Flat (uniform, 0 to 2μ)</option></select></label>
+      <label>Mean time per order μ (minutes)<input id="c-mu" type="number" step="0.5" value="4"></label>
+      <label>Orders in each batch n<input id="c-n" type="number" step="1" min="1" max="200" value="30"></label>
+      <label>Number of batches simulated<input id="c-m" type="number" step="100" min="100" max="5000" value="2000"></label>
+      <label>Batch average limit (minutes)<input id="c-lim" type="number" step="0.5" value="5"></label>
+    </div><button id="c-new" type="button">Simulate new batches</button><p class="error" id="c-err" role="alert"></p></div>
+  <div class="card"><h2>Formulas</h2>
+    <p class="formula">Batch average: X̄ = (X₁ + X₂ + … + X<sub>n</sub>) / n</p>
+    <p class="formula">Mean of X̄ = μ &nbsp; Standard error = σ / √n</p>
+    <p class="formula">For large n: X̄ is approximately Normal(μ, σ²/n)</p>
+    <p class="note">For the skewed shape σ = μ. For the flat shape σ = μ/√3.</p></div>
+  <div class="card"><h2>Results</h2><table id="c-out"></table></div>
+  <div class="card"><h2>Single order times (simulated)</h2><div class="chart" id="c-chart1"></div></div>
+  <div class="card"><h2>Batch averages (simulated)</h2><div class="legend" id="c-leg"></div><div class="chart" id="c-chart2"></div></div>
+  <div class="card"><h2>What this means</h2><p id="c-text" aria-live="polite"></p></div>
+</section>
+</main>
+
+<script id="stats">
+// ---------- Probability calculations ----------
+const Stats = {
+  normPdf(x, mu, sd) { const z = (x - mu) / sd; return Math.exp(-z * z / 2) / (sd * Math.sqrt(2 * Math.PI)); },
+  // P(Z > z): series near the centre, continued fraction in the tail
+  upper(z) {
+    if (z < 0) return 1 - Stats.upper(-z);
+    const pdf = Stats.normPdf(z, 0, 1);
+    if (z < 3) {
+      let term = z, sum = z;
+      for (let k = 3; k < 100; k += 2) { term *= z * z / k; sum += term; }
+      return 0.5 - pdf * sum;
+    }
+    let f = z;
+    for (let k = 80; k >= 1; k--) f = z + k / f;
+    return pdf / f;
+  },
+  normal(mu, sd, lo, hi, x) {
+    const below = Stats.upper((mu - lo) / sd), above = Stats.upper((hi - mu) / sd);
+    return { pdf: Stats.normPdf(x, mu, sd), below, above, defective: below + above, within: 1 - below - above };
+  },
+  // rate is per minute, times are in seconds
+  exponential(ratePerMin, t, t1, t2) {
+    const r = ratePerMin / 60;
+    return { r, mean: 1 / r, variance: 1 / (r * r), le: -Math.expm1(-r * t), gt: Math.exp(-r * t), cond: Math.exp(-r * (t2 - t1)) };
+  },
+  random(seed) { // repeatable random numbers from 0 to 1
+    return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  },
+  clt(shape, mu, n, batches, limit, seed) {
+    const rnd = Stats.random(seed), one = shape === 'exp' ? () => -mu * Math.log(1 - rnd()) : () => 2 * mu * rnd();
+    const singles = [], means = [];
+    for (let i = 0; i < batches; i++) {
+      let s = 0;
+      for (let j = 0; j < n; j++) { const v = one(); s += v; if (j === 0) singles.push(v); }
+      means.push(s / n);
+    }
+    const sd = shape === 'exp' ? mu : mu / Math.sqrt(3), se = sd / Math.sqrt(n);
+    const avg = means.reduce((a, b) => a + b, 0) / batches;
+    const sdMeans = Math.sqrt(means.reduce((a, b) => a + (b - avg) ** 2, 0) / (batches - 1));
+    return { singles, means, sd, se, avg, sdMeans, theory: Stats.upper((limit - mu) / se), simulated: means.filter(v => v > limit).length / batches };
+  }
+};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const num = id => $(id).value.trim() === '' ? NaN : Number($(id).value);
+const dec = (v, d = 4) => v !== 0 && Math.abs(v) < 10 ** -d ? v.toExponential(2) : v.toFixed(d);
+const prob = p => `${dec(p)} (${dec(p * 100, 2)}%)`;
+
+function table(id, rows) {
+  $(id).replaceChildren(...rows.map(([name, value]) => {
+    const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+    th.scope = 'row'; th.textContent = name; td.textContent = value; tr.append(th, td); return tr;
+  }));
+}
+function legend(id, items) {
+  $(id).replaceChildren(...items.map(([color, text, line]) => {
+    const s = document.createElement('span'), i = document.createElement('i');
+    i.style.background = `var(${color})`; if (line) i.className = 'line';
+    s.append(i, text); return s;
+  }));
+}
+
+// ---------- Charts ----------
+function el(name, attrs, text) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function ticks(a, b, count) {
+  const raw = (b - a) / count, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].find(m => m * mag >= raw) * mag, out = [], d = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+  for (let i = Math.ceil(a / step - 1e-9); i * step <= b + step * 1e-9; i++) out.push([i * step, (i * step).toFixed(d)]);
+  return out;
+}
+/* c: x0, x1, fn (curve), areas [{a,b,color}], bars [{a,b,h}], lines [{x,label}], xLabel, yLabel, label, tip(x) */
+function chart(id, c) {
+  const box = $(id), W = Math.max(280, box.clientWidth), H = 330;
+  const lines = (c.lines || []).filter(l => l.x >= c.x0 && l.x <= c.x1);
+  const m = { l: 58, r: 14, t: 10 + 17 * lines.length, b: 46 }, N = 300;
+  const xs = Array.from({ length: N + 1 }, (_, i) => c.x0 + (c.x1 - c.x0) * i / N);
+  const top = 1.06 * Math.max(...(c.fn ? xs.map(c.fn) : [0]), ...(c.bars || []).map(b => b.h));
+  const X = v => m.l + (v - c.x0) / (c.x1 - c.x0) * (W - m.l - m.r), Y = v => H - m.b - v / top * (H - m.t - m.b);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', tabindex: 0, 'aria-label': c.label });
+  for (const [v, t] of ticks(0, top, 5)) {
+    svg.append(el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--grid)' }), el('text', { x: m.l - 7, y: Y(v) + 4, 'text-anchor': 'end' }, t));
+  }
+  for (const [v, t] of ticks(c.x0, c.x1, W < 500 ? 4 : 8)) svg.append(el('text', { x: X(v), y: H - m.b + 18, 'text-anchor': 'middle' }, t));
+  svg.append(el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle' }, c.xLabel),
+    el('text', { transform: `translate(13 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle' }, c.yLabel));
+  for (const b of c.bars || []) svg.append(el('rect', { x: X(b.a) + 1, width: Math.max(1, X(b.b) - X(b.a) - 2), y: Y(b.h), height: Y(0) - Y(b.h), fill: 'var(--s1)', 'fill-opacity': .75 }));
+  for (const r of c.areas || []) {
+    const a = Math.max(r.a, c.x0), b = Math.min(r.b, c.x1);
+    if (b <= a) continue;
+    const pts = [a, ...xs.filter(x => x > a && x < b), b].map(x => `${X(x)},${Y(c.fn(x))}`).join(' ');
+    svg.append(el('polygon', { points: `${X(a)},${Y(0)} ${pts} ${X(b)},${Y(0)}`, fill: `var(${r.color})`, 'fill-opacity': .55 }));
+  }
+  if (c.fn) svg.append(el('polyline', { points: xs.map(x => `${X(x)},${Y(c.fn(x))}`).join(' '), fill: 'none', stroke: `var(${c.curve || '--text'})`, 'stroke-width': 2 }));
+  svg.append(el('line', { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: 'var(--muted)' }));
+  lines.forEach((l, i) => {
+    const px = X(l.x), y = 14 + 17 * i, end = px > W * .7;
+    svg.append(el('line', { x1: px, x2: px, y1: y - 10, y2: Y(0), stroke: 'var(--muted)', 'stroke-dasharray': '5 4' }),
+      el('text', { x: px + (end ? -5 : 5), y, 'text-anchor': end ? 'end' : 'start' }, l.label));
+  });
+  // hover and keyboard readout
+  const cross = el('line', { y1: m.t, y2: Y(0), stroke: 'var(--text)', visibility: 'hidden' }), tip = document.createElement('div');
+  tip.className = 'tip'; tip.hidden = true; svg.append(cross);
+  let at = (c.x0 + c.x1) / 2;
+  const show = v => {
+    at = Math.min(c.x1, Math.max(c.x0, v));
+    const [value, name] = c.tip(at), b = document.createElement('b');
+    b.textContent = value; tip.replaceChildren(b, name); tip.hidden = false;
+    cross.setAttribute('x1', X(at)); cross.setAttribute('x2', X(at)); cross.setAttribute('visibility', 'visible');
+    const px = X(at) / W * box.clientWidth;
+    tip.style.left = Math.max(0, px + tip.offsetWidth + 12 > box.clientWidth ? px - tip.offsetWidth - 10 : px + 10) + 'px'; tip.style.top = m.t + 'px';
+  };
+  const hide = () => { tip.hidden = true; cross.setAttribute('visibility', 'hidden'); };
+  svg.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); show(c.x0 + ((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * (c.x1 - c.x0)); });
+  svg.addEventListener('pointerleave', hide); svg.addEventListener('blur', hide); svg.addEventListener('focus', () => show(at));
+  svg.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(at + d * (c.x1 - c.x0) / 50); } });
+  box.replaceChildren(svg, tip);
+}
+// Show an error and clear old answers, so wrong inputs never show a result
+function invalid(p, message, clear) {
+  $(p + '-err').textContent = message;
+  if (message) clear.forEach(id => $(id).replaceChildren());
+  return !!message;
+}
+
+// ---------- Module 1: Normal ----------
+function drawNormal() {
+  const mu = num('n-mu'), sd = num('n-sd'), lo = num('n-lo'), hi = num('n-hi'), x = num('n-x');
+  const msg = ![mu, sd, lo, hi, x].every(Number.isFinite) ? 'Enter a number in every box.'
+    : sd <= 0 ? 'Standard deviation σ must be greater than 0.'
+    : lo >= hi ? 'The lower limit must be less than the upper limit.' : '';
+  if (invalid('n', msg, ['n-out', 'n-leg', 'n-chart', 'n-text'])) return;
+  const r = Stats.normal(mu, sd, lo, hi, x);
+  table('n-out', [
+    [`Probability density at x = ${x} mm`, `${dec(r.pdf)} per mm`],
+    [`Within limits, P(${lo} ≤ X ≤ ${hi})`, prob(r.within)],
+    [`Below lower limit, P(X < ${lo})`, prob(r.below)],
+    [`Above upper limit, P(X > ${hi})`, prob(r.above)],
+    ['Expected defective products', `${dec(r.defective * 100, 2)}%`]]);
+  legend('n-leg', [['--s2', 'Defective: too small'], ['--s1', 'Acceptable'], ['--s3', 'Defective: too large']]);
+  const near = v => Math.abs(v - mu) < 8 * sd;
+  const x0 = Math.min(mu - 4 * sd, near(lo) ? lo - sd : Infinity), x1 = Math.max(mu + 4 * sd, near(hi) ? hi + sd : -Infinity);
+  const f = v => Stats.normPdf(v, mu, sd);
+  chart('n-chart', { x0, x1, fn: f, xLabel: 'Shaft diameter (mm)', yLabel: 'Density (per mm)',
+    areas: [{ a: -Infinity, b: lo, color: '--s2' }, { a: lo, b: hi, color: '--s1' }, { a: hi, b: Infinity, color: '--s3' }],
+    lines: [{ x: lo, label: `Lower limit ${lo}` }, { x: mu, label: `Mean ${mu}` }, { x: hi, label: `Upper limit ${hi}` }],
+    label: `Bell curve of shaft diameter. ${dec(r.within * 100, 2)} percent is within the limits.`,
+    tip: v => [`${dec(f(v))} per mm`, `density at ${v.toPrecision(5)} mm, ${v < lo ? 'too small' : v > hi ? 'too large' : 'acceptable'}`] });
+  const mid = (lo + hi) / 2, off = Math.abs(mu - mid) > sd * .01;
+  $('n-text').textContent = `Out of 10,000 shafts, about ${Math.round(r.within * 1e4).toLocaleString('en')} are expected to be acceptable and about ${Math.round(r.defective * 1e4).toLocaleString('en')} defective. ` +
+    (off ? `The mean is not at the centre of the limits (${+mid.toPrecision(6)} mm). Moving it to the centre would reduce defects.`
+      : 'The process is centred between the limits, so the way to reduce defects is to make σ smaller, which means more consistent machining.');
+}
+
+// ---------- Module 2: Exponential ----------
+function drawExponential() {
+  const rate = num('e-rate'), t = num('e-t'), t1 = num('e-t1'), t2 = num('e-t2'), le = $('e-side').value === 'le';
+  const msg = ![rate, t, t1, t2].every(Number.isFinite) ? 'Enter a number in every box.'
+    : rate <= 0 ? 'Arrival rate λ must be greater than 0.'
+    : t < 0 || t1 < 0 ? 'Time cannot be negative.'
+    : t2 < t1 ? 'Total wait t₂ must be greater than or equal to t₁.' : '';
+  if (invalid('e', msg, ['e-out', 'e-leg', 'e-chart', 'e-text', 'e-mem'])) return;
+  const r = Stats.exponential(rate, t, t1, t2);
+  table('e-out', [
+    ['Arrival rate λ', `${rate} per minute = ${dec(r.r)} per second`],
+    ['Mean inter-arrival time, 1/λ', `${dec(r.mean, 2)} seconds = ${dec(r.mean / 60)} minutes`],
+    ['Variance, 1/λ²', `${dec(r.variance, 2)} seconds² = ${dec(r.variance / 3600)} minutes²`],
+    [`Next request within ${t} seconds, P(T ≤ ${t})`, prob(r.le)],
+    [`Next request after ${t} seconds, P(T > ${t})`, prob(r.gt)],
+    [`P(T > ${t2} | T > ${t1}), times in seconds`, prob(r.cond)]]);
+  legend('e-leg', [['--s1', le ? `P(T ≤ ${t} s)` : `P(T > ${t} s)`]]);
+  const x1 = Math.max(6 * r.mean, t < 12 * r.mean ? t * 1.15 : 0), f = v => r.r * Math.exp(-r.r * v);
+  chart('e-chart', { x0: 0, x1, fn: f, xLabel: 'Time until next request (seconds)', yLabel: 'Density (per second)',
+    areas: [le ? { a: 0, b: t, color: '--s1' } : { a: t, b: Infinity, color: '--s1' }],
+    lines: [{ x: t, label: `t = ${t} s` }, { x: r.mean, label: `Mean ${dec(r.mean, 2)} s` }],
+    label: `Decreasing exponential curve. Probability of a request within ${t} seconds is ${dec(r.le)}.`,
+    tip: v => [`${dec(f(v))} per second`, `density at ${v.toFixed(2)} s`] });
+  $('e-text').textContent = `On average, a new request arrives every ${dec(r.mean, 2)} seconds. There is a ${dec(r.le * 100, 2)}% chance that the next request arrives within ${t} seconds, and a ${dec(r.gt * 100, 2)}% chance that the gap is longer. Short gaps are more common than long gaps.`;
+  $('e-mem').textContent = `The process does not remember how long you have already waited. If no request has come for ${t1} seconds, the chance of waiting at least ${+(t2 - t1).toFixed(6)} more seconds is ${dec(r.cond)}. That is the same as the chance of waiting more than ${+(t2 - t1).toFixed(6)} seconds from the start.`;
+}
+
+// ---------- Module 3: Central Limit Theorem ----------
+let seed = 42;
+function bins(data, a, b, k) {
+  const w = (b - a) / k, count = Array(k).fill(0);
+  for (const v of data) { const i = Math.floor((v - a) / w); if (i >= 0 && i < k) count[i]++; }
+  return count.map((c, i) => ({ a: a + i * w, b: a + (i + 1) * w, h: c / data.length / w }));
+}
+function drawClt() {
+  const shape = $('c-pop').value, mu = num('c-mu'), n = num('c-n'), m = num('c-m'), lim = num('c-lim');
+  const msg = ![mu, n, m, lim].every(Number.isFinite) ? 'Enter a number in every box.'
+    : mu <= 0 ? 'Mean time must be greater than 0.'
+    : !Number.isInteger(n) || n < 1 || n > 200 ? 'Orders in each batch must be a whole number from 1 to 200.'
+    : !Number.isInteger(m) || m < 100 || m > 5000 ? 'Number of batches must be a whole number from 100 to 5000.'
+    : lim < 0 ? 'The limit cannot be negative.' : '';
+  if (invalid('c', msg, ['c-out', 'c-leg', 'c-chart1', 'c-chart2', 'c-text'])) return;
+  const r = Stats.clt(shape, mu, n, m, lim, seed);
+  table('c-out', [
+    ['Standard deviation of single orders σ', `${dec(r.sd)} minutes`],
+    ['Mean of batch averages: theory', `${dec(mu)} minutes`],
+    ['Mean of batch averages: simulated', `${dec(r.avg)} minutes`],
+    ['Standard error σ/√n: theory', `${dec(r.se)} minutes`],
+    ['Standard deviation of batch averages: simulated', `${dec(r.sdMeans)} minutes`],
+    [`P(batch average > ${lim} min): Normal approximation`, prob(r.theory)],
+    [`P(batch average > ${lim} min): simulated`, prob(r.simulated)]]);
+  const histogram = (id, data, a, b, k, extra) => {
+    const bars = bins(data, a, b, k);
+    chart(id, { x0: a, x1: b, bars, yLabel: 'Density (per minute)', ...extra, tip: v => {
+      const q = bars[Math.min(k - 1, Math.floor((v - a) / (b - a) * k))];
+      return [`${dec(q.h * (q.b - q.a) * 100, 1)}% simulated`, `from ${q.a.toFixed(2)} to ${q.b.toFixed(2)} min`]; } });
+  };
+  histogram('c-chart1', r.singles, 0, shape === 'exp' ? 6 * mu : 2 * mu, 24, { xLabel: 'Time for one order (minutes)', label: `Histogram of single order times, ${shape === 'exp' ? 'skewed to the right' : 'roughly flat'}.`, lines: [{ x: mu, label: `Mean ${mu}` }] });
+  legend('c-leg', [['--s1', 'Simulated batch averages'], ['--s2', 'Normal curve from the theorem', true]]);
+  histogram('c-chart2', r.means, Math.max(0, mu - 4.5 * r.se), mu + 4.5 * r.se, 30, { fn: v => Stats.normPdf(v, mu, r.se), curve: '--s2', xLabel: `Average time of ${n} orders (minutes)`, label: 'Histogram of batch averages with the Normal curve.', lines: [{ x: mu, label: `Mean ${mu}` }, { x: lim, label: `Limit ${lim}` }] });
+  $('c-text').textContent = (shape === 'exp' ? 'Single order times are strongly skewed. ' : 'Single order times are flat, with no peak. ') +
+    (n >= 30 ? `But the averages of ${n} orders form a shape close to a bell curve around ${mu} minutes. This is the Central Limit Theorem. `
+      : `With only ${n} ${n === 1 ? 'order' : 'orders'} in each batch, the averages may not match the bell curve well. Increase n to see the match improve. `) +
+    `The averages vary by about ${dec(r.se, 2)} minutes, compared with ${dec(r.sd, 2)} minutes for single orders. A larger batch gives a more stable average.`;
+}
+
+// ---------- Navigation ----------
+const pages = { home: () => {}, normal: drawNormal, exponential: drawExponential, clt: drawClt };
+function go() {
+  const now = location.hash.slice(1) in pages ? location.hash.slice(1) : 'home';
+  for (const p in pages) $('page-' + p).hidden = p !== now;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + now ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  pages[now]();
+}
+addEventListener('hashchange', () => { go(); scrollTo(0, 0); });
+addEventListener('resize', go);
+for (const [p, f] of [['normal', drawNormal], ['exponential', drawExponential], ['clt', drawClt]])
+  $('page-' + p).querySelectorAll('input, select').forEach(i => i.addEventListener('input', f));
+$('c-new').addEventListener('click', () => { seed++; drawClt(); });
+go();
+</script>
+</body>
+</html>
